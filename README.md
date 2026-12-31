@@ -1,10 +1,10 @@
-# 🤖 MskVai Agent
+# MskVai Agent
 
 An open source AI Agent bot for Telegram Channel and Group Management.
 
 ![MskVai Agent Logo](mskvai-agent-logo.jpg)
 
-## ✨ What the bot does
+## What the bot does
 
 - Sends a Welcome Message when a new member joins a group
 - Deletes spam and irrelevant links
@@ -14,7 +14,7 @@ An open source AI Agent bot for Telegram Channel and Group Management.
 - Replies like an agent in private chat
 - Helps with Channel Management
 
-## 🚀 How to run
+## How to run
 
 ### Easy way, Browser Runner
 
@@ -41,7 +41,7 @@ python3 bot.py
 
 3. Add the bot to your Group or Channel and give it Admin permission. Management features need Admin rights.
 
-## 📌 Commands
+## Commands
 
 | Command | What it does |
 |---|---|
@@ -56,7 +56,7 @@ python3 bot.py
 | `/channel` | BD Airdrop Community channel |
 | `/reset` | Forget previous conversation |
 
-## 🤝 Open Source, everyone can contribute
+## Open Source, everyone can contribute
 
 This project is fully open source under the MIT License.
 
@@ -67,16 +67,16 @@ This project is fully open source under the MIT License.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-## ⚠️ Safety
+## Safety
 
 - A Bot Token is like a password, never share it
 - If a Token leaks, revoke it in BotFather and create a new one
 - Never give anyone your Seed Phrase or Private Key
 
-## 📢 Channel
+## Channel
 
 BD Airdrop Community: https://t.me/BDAC24
 
-## 📄 License
+## License
 
 MIT License, see [LICENSE](LICENSE).
