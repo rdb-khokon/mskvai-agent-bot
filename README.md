@@ -1,77 +1,77 @@
 # 🤖 MskVai Agent
 
-Telegram Channel ও Group Management এর জন্য Open Source AI Agent Bot, বাংলায়।
+An open source AI Agent bot for Telegram Channel and Group Management.
 
 ![MskVai Agent Logo](mskvai-agent-logo.jpg)
 
-## ✨ বটটা কী করে
+## ✨ What the bot does
 
-- Group এ নতুন সদস্য এলে Welcome Message দেয়
-- Spam আর অপ্রাসঙ্গিক Link মুছে দেয়
-- Admin রা Reply দিয়ে `/mute`, `/ban`, `/pin` করতে পারে
-- `/rules` লিখলে Group এর নিয়ম দেখায়
-- `/welcome` আর `/antispam` দিয়ে Setting চালু বা বন্ধ করা যায়
-- Private Chat এ বাংলায় Agent এর মতো উত্তর দেয়
-- Channel Management এ সাহায্য করে
+- Sends a Welcome Message when a new member joins a group
+- Deletes spam and irrelevant links
+- Lets admins use `/mute`, `/ban` and `/pin` by replying to a message
+- Shows group rules with `/rules`
+- Toggle settings with `/welcome` and `/antispam`
+- Replies like an agent in private chat
+- Helps with Channel Management
 
-## 🚀 চালু করার নিয়ম
+## 🚀 How to run
 
-### সহজ উপায়, Browser Runner
+### Easy way, Browser Runner
 
-`MskVai-Agent-Runner.html` ফাইলটা Browser এ খোলো, BotFather থেকে নিজের বটের API Token বসাও, বট চালু করো বাটনে চাপ দাও। Tab খোলা থাকলেই বট Live থাকবে।
+Open `MskVai-Agent-Runner.html` in your browser, paste your bot API Token from BotFather, and press the start button. The bot stays live while the tab is open.
 
-### Python দিয়ে চালানো
+### Run with Python
 
-1. BotFather থেকে নিজের বটের Token নাও। Token কাউকে দিবা না, GitHub এ তুলবা না।
-2. Terminal এ Token বসাও।
+1. Get your bot Token from BotFather. Never share it and never commit it to GitHub.
+2. Set the Token in your terminal.
 
 Windows:
 ```bat
-set BOT_TOKEN=তোমার_token
-set AI_API_KEY=তোমার_ai_key
+set BOT_TOKEN=your_token
+set AI_API_KEY=your_ai_key
 python bot.py
 ```
 
 Linux:
 ```bash
-export BOT_TOKEN=তোমার_token
-export AI_API_KEY=তোমার_ai_key
+export BOT_TOKEN=your_token
+export AI_API_KEY=your_ai_key
 python3 bot.py
 ```
 
-3. Group বা Channel এ বট Add করে Admin Permission দাও। Admin না করলে Management কাজ করবে না।
+3. Add the bot to your Group or Channel and give it Admin permission. Management features need Admin rights.
 
-## 📌 Command লিস্ট
+## 📌 Commands
 
-| Command | কাজ |
+| Command | What it does |
 |---|---|
-| `/start` | Agent শুরু করো |
-| `/help` | সাহায্য ও Command লিস্ট |
-| `/rules` | Group এর নিয়ম দেখো |
-| `/welcome` | Welcome Message চালু বা বন্ধ |
-| `/antispam` | Spam ও Link Filter চালু বা বন্ধ |
-| `/mute` | User কে Mute করো, Reply দিয়ে |
-| `/ban` | User কে Ban করো, Reply দিয়ে |
-| `/pin` | Message Pin করো, Reply দিয়ে |
-| `/channel` | BD Airdrop Community চ্যানেল |
-| `/reset` | আগের কথা ভুলে যাও |
+| `/start` | Start the agent |
+| `/help` | Help and command list |
+| `/rules` | Show group rules |
+| `/welcome` | Toggle Welcome Message |
+| `/antispam` | Toggle Spam and Link Filter |
+| `/mute` | Mute a user, by reply |
+| `/ban` | Ban a user, by reply |
+| `/pin` | Pin a message, by reply |
+| `/channel` | BD Airdrop Community channel |
+| `/reset` | Forget previous conversation |
 
-## 🤝 Open Source, সবাই আপডেট করতে পারো
+## 🤝 Open Source, everyone can contribute
 
-এই Project সম্পূর্ণ Open Source, MIT License এর আওতায়।
+This project is fully open source under the MIT License.
 
-1. Repository Fork করো
-2. নতুন Branch এ তোমার পরিবর্তন করো
-3. নিজের বটের Token দিয়ে পরীক্ষা করো, Token Commit করবা না
-4. Pull Request পাঠাও
+1. Fork this repository
+2. Make your change in a new branch
+3. Test with your own bot Token, never commit a Token
+4. Open a Pull Request
 
-বিস্তারিত [CONTRIBUTING.md](CONTRIBUTING.md) ফাইলে আছে।
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-## ⚠️ সতর্কতা
+## ⚠️ Safety
 
-- Bot Token পাসওয়ার্ডের মতো, কাউকে দিবা না
-- Token ফাঁস হলে BotFather থেকে Revoke করে নতুন Token বানাও
-- Seed Phrase বা Private Key কখনো কাউকে দিবা না
+- A Bot Token is like a password, never share it
+- If a Token leaks, revoke it in BotFather and create a new one
+- Never give anyone your Seed Phrase or Private Key
 
 ## 📢 Channel
 
@@ -79,4 +79,4 @@ BD Airdrop Community: https://t.me/BDAC24
 
 ## 📄 License
 
-MIT License, বিস্তারিত [LICENSE](LICENSE) ফাইলে।
+MIT License, see [LICENSE](LICENSE).
