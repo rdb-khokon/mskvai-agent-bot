@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MskVai Agent Runner</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}.card{max-width:560px;margin:auto;background:#1e293b;border-radius:16px;padding:24px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}button{width:100%;padding:12px;margin-top:12px;border:0;border-radius:10px;background:#0ea5e9;color:#fff;font-size:16px;cursor:pointer}#log{white-space:pre-wrap;background:#020617;border-radius:10px;padding:12px;margin-top:16px;min-height:120px;font-size:14px}</style></head>
+<body><div class="card"><h2>🤖 MskVai Agent Runner</h2>
+<p>BotFather থেকে @MskVaiAgentBot এর API Token টা এখানে বসাও। Token তোমার browser এই থাকবে, কোথাও পাঠানো হবে না। এই tab খোলা থাকলেই বট Live থাকবে।</p>
+<input id="token" placeholder="API Token বসাও, সংখ্যা:লম্বা অংশ">
+<button onclick="start()">বট চালু করো</button>
+<div id="log">বট বন্ধ আছে।</div></div>
+<script>
+let offset=0,running=false;
+const log=m=>{document.getElementById('log').textContent+= "\n"+m};
+const WELCOME="🤖 <b>MskVai Agent</b> এ স্বাগতম!\n\nআমি Telegram Channel ও Group Management Agent। Group এ আমাকে Admin করে দিলে Welcome, Spam ও Link Filter, Mute, Ban, Pin আর নিয়ম রক্ষা করবো।\n\n📌 /help - Command লিস্ট\n📌 /rules - Group এর নিয়ম\n📌 /channel - @BDAC24 চ্যানেল";
+const RULES="📜 <b>Group এর নিয়ম</b>\n1. Spam বা Link দেওয়া যাবে না\n2. গালাগালি করা যাবে না\n3. Scam পোস্ট করা যাবে না\n4. Admin এর সিদ্ধান্তই চূড়ান্ত";
+async function api(token,method,data={}){const r=await fetch(`https://api.telegram.org/bot${token}/${method}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return r.json()}
+async function start(){
+ const token=document.getElementById('token').value.trim();
+ if(!token.includes(':')){log('Token ঠিক নাই, কোলনসহ পুরোটা বসাও।');return}
+ localStorage.setItem('msk_token',token);
+ const me=await api(token,'getMe');
+ if(!me.ok){log('Token মিললো না: '+JSON.stringify(me));return}
+ log('✅ বট চালু: @'+me.result.username);
+ if(running)return; running=true;
+ while(running){
+  try{
+   const up=await api(token,'getUpdates',{offset,timeout:25});
+   for(const u of up.result||[]){offset=u.update_id+1;const m=u.message;if(!m)continue;
+    const chat=m.chat.id,text=(m.text||'').trim(),cmd=text.split('@')[0].split(' ')[0].toLowerCase();
+    for(const mem of m.new_chat_members||[]){if(!mem.is_bot)await api(token,'sendMessage',{chat_id:chat,text:`👋 স্বাগতম <b>${mem.first_name}</b>!\n${RULES}`,parse_mode:'HTML'})}
+    if(!text)continue;
+    if(cmd==='/start'||cmd==='/help')await api(token,'sendMessage',{chat_id:chat,text:WELCOME,parse_mode:'HTML'});
+    else if(cmd==='/rules')await api(token,'sendMessage',{chat_id:chat,text:RULES,parse_mode:'HTML'});
+    else if(cmd==='/channel')await api(token,'sendMessage',{chat_id:chat,text:'📢 <b>BD Airdrop Community</b>\n👉 https://t.me/BDAC24',parse_mode:'HTML'});
+    else if(cmd==='/pin'&&m.reply_to_message)await api(token,'pinChatMessage',{chat_id:chat,message_id:m.reply_to_message.message_id});
+    else if(cmd==='/ban'&&m.reply_to_message)await api(token,'banChatMember',{chat_id:chat,user_id:m.reply_to_message.from.id});
+    else if(cmd==='/mute'&&m.reply_to_message)await api(token,'restrictChatMember',{chat_id:chat,user_id:m.reply_to_message.from.id,permissions:{can_send_messages:false},until_date:Math.floor(Date.now()/1000)+3600});
+    else if(m.chat.type!=='private'&&/(https?:\/\/|t\.me\/|www\.)/i.test(text)){await api(token,'deleteMessage',{chat_id:chat,message_id:m.message_id});await api(token,'sendMessage',{chat_id:chat,text:'⚠️ Group এ Link দেওয়া যাবে না।'})}
+    else if(m.chat.type==='private')await api(token,'sendMessage',{chat_id:chat,text:'বুঝছি ভাই। Group Management এর জন্য আমাকে Group এ Admin করে দাও। Command দেখতে /help লিখো।'});
+    log('Reply: '+text.slice(0,60));
+   }
+  }catch(e){log('Error: '+e.message);await new Promise(r=>setTimeout(r,3000))}
+ }
+}
+document.getElementById('token').value=localStorage.getItem('msk_token')||'';
+</script></body></html>
